@@ -2,6 +2,7 @@ import unittest
 
 import torch
 
+from .core import lognormal_aft_survival, lognormal_aft_time
 from .core import observe, piecewise_hazard_integral, piecewise_time
 from .core import weibull_hazard_integral, weibull_time
 
@@ -53,6 +54,16 @@ class ClockTests(unittest.TestCase):
             self.assertLess(abs((times > 2).double().mean().item() - p),
                             5 * (p * (1 - p) / len(e)) ** 0.5)
 
+    def test_lognormal_aft_quantiles_and_time_ratio(self):
+        z = t([-1, 0, 1])
+        slow = lognormal_aft_time(z, t(2).log(), t(0.7))
+        fast = lognormal_aft_time(z, t(0), t(0.7))
+        torch.testing.assert_close(slow, 2 * fast)
+        torch.testing.assert_close(lognormal_aft_survival(slow, t(2).log(), t(0.7)),
+                                   t([0.8413447460685429, 0.5, 0.1586552539314571]))
+        with self.assertRaises(ValueError):
+            lognormal_aft_time(z, t(0), t(0))
+
     def test_reject_invalid_inputs(self):
         for cuts, rates in (([2, 1], [1, 1, 1]), ([1], [0, 1]), ([1], [1])):
             with self.assertRaises(ValueError):
@@ -64,6 +75,8 @@ class ClockTests(unittest.TestCase):
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA unavailable")
     def test_cuda_matches_cpu_on_identical_thresholds(self):
         for fn, args in ((piecewise_time, (t([1, 2, 3]), t([1, 2]), t([1, 2, 4]))),
-                         (weibull_time, (t([1, 2, 3]), t(2), t(1.5), t(0.3)))):
+                         (weibull_time, (t([1, 2, 3]), t(2), t(1.5), t(0.3))),
+                         (lognormal_aft_time, (t([-1, 0, 1]), t(2), t(0.7))),
+                         (lognormal_aft_survival, (t([0, 2, 3]), t(2), t(0.7)))):
             args = tuple(x.float() for x in args)
             torch.testing.assert_close(fn(*(x.cuda() for x in args)).cpu(), fn(*args))

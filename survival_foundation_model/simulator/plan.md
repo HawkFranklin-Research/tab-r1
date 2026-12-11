@@ -15,6 +15,7 @@ Read [core.py](core.py) and run the tests in [readme.md](readme.md) first. No me
 | Draw latent event | Draw one independent exponential threshold E with unit rate per patient. Given covariates x and a study's parameters, solve H(T given x) = E. Then S(t given x) = exp(-H(t given x)). Supply E explicitly; do not generate new thresholds inside the clock functions. |
 | Weibull PH | H(t) = (t/s)^k exp(eta), with scale s > 0, shape k > 0, log relative hazard eta = f(x). Invert as T = s [E exp(-eta)]^(1/k). Larger eta means earlier events at the same E. |
 | Piecewise exponential | Use cuts 0 = b0 < b1 < ... and a last interval extending to infinity. Interval j has positive rate r_j(x). Accumulate rate times exposure. In the first interval containing the threshold, T = b_j + (E - H(b_j))/r_j. Rates can change order by interval; the **survival curves** cross only if cumulative hazards change order. |
+| Log-normal AFT | Draw Z from the standard normal and set log(T) = mu(x) + sigma Z, with sigma > 0. The conditional median is exp(mu(x)); shifting mu rescales all quantiles. |
 | Observe | Set Y = min(T,C), delta = 1[T <= C]. Exact ties count as events. Compute this before any display rounding. The core accepts finite nonnegative durations; for an admin-only study pass the actual cutoff, not infinity. |
 
 ### A. Define a replayable study
@@ -44,7 +45,7 @@ Read [core.py](core.py) and run the tests in [readme.md](readme.md) first. No me
 | Administrative closure | Draw entry A before study closure D, both in calendar units. Set duration C = D - A. | Late entrants have shorter potential follow-up; no observed duration exceeds D - A. |
 | Closure plus dropout | Draw a separate Exp(1) threshold and divide by a positive dropout rate depending on measured x; C = min(D - A, dropout duration). | At fixed x, event and dropout thresholds use independent draws. Raising the dropout rate on the same patients cannot increase the number of observed events. |
 
-Choose predictor family, event family and follow-up mechanism separately. Do not enforce a censoring percentage by deleting rows after seeing their outcomes. If targeting a distribution of event counts, tune parameters on separate pilot draws, then freeze them. Log sparse and zero-event contexts rather than silently redrawing them. After v1, add log-normal accelerated failure time as a distinct construction; reserve at least one entire mechanism family for evaluation, not just different random seeds.
+Choose predictor family, event family and follow-up mechanism separately. Do not enforce a censoring percentage by deleting rows after seeing their outcomes. If targeting a distribution of event counts, tune parameters on separate pilot draws, then freeze them. Log sparse and zero-event contexts rather than silently redrawing them. Log-normal AFT is implemented and included in smoke tests; being smoke-tested does not make it a training family. Before pretraining, explicitly reserve at least one entire mechanism family for evaluation, not just different random seeds.
 
 ### D. Check correctness before calling anything realistic
 

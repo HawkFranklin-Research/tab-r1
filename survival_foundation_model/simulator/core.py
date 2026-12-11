@@ -32,6 +32,22 @@ def weibull_hazard_integral(t: Tensor, scale: Tensor, shape: Tensor, eta: Tensor
     return (shape * (t.log() - scale.log()) + eta).exp()
 
 
+def lognormal_aft_time(z: Tensor, mu: Tensor, sigma: Tensor) -> Tensor:
+    """Sample log(T) = mu + sigma * z with an explicit standard normal draw."""
+    _inputs(z, mu, sigma)
+    if (sigma <= 0).any():
+        raise ValueError("sigma must be positive")
+    return (mu + sigma * z).exp()
+
+
+def lognormal_aft_survival(t: Tensor, mu: Tensor, sigma: Tensor) -> Tensor:
+    """S(t) in the log-normal AFT model; erfc avoids subtracting a CDF from 1."""
+    _inputs(t, mu, sigma)
+    if (t < 0).any() or (sigma <= 0).any():
+        raise ValueError("time must be nonnegative and sigma positive")
+    return 0.5 * torch.special.erfc((t.log() - mu) / sigma / 2**0.5)
+
+
 def _piecewise(clock: Tensor, cuts: Tensor, rates: Tensor) -> None:
     _inputs(clock, cuts, rates)
     if cuts.ndim != 1 or rates.ndim == 0 or rates.shape[-1] != cuts.numel() + 1:

@@ -5,7 +5,9 @@ from torch import Tensor
 
 from .clocks import event_clock, followup_clock
 from .config import StudyConfig
-from .core import observe, piecewise_hazard_integral, weibull_hazard_integral
+from .core import (
+    lognormal_aft_survival, observe, piecewise_hazard_integral, weibull_hazard_integral,
+)
 from .covariates import predictors
 from .seeds import stream_rng
 
@@ -36,6 +38,9 @@ class Truth:
     def survival(self, horizons: Tensor) -> Tensor:
         if horizons.ndim != 1:
             raise ValueError("expected a vector of horizons")
+        if self.family == "lognormal_aft":
+            mu, sigma = self.params
+            return lognormal_aft_survival(horizons, mu[:, None], sigma)
         if self.family == "weibull":
             scale, shape, eta = self.params
             h = weibull_hazard_integral(horizons, scale, shape, eta[:, None])

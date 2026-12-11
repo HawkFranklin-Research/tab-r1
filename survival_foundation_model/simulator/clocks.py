@@ -1,6 +1,6 @@
 import torch
 
-from .core import piecewise_time, weibull_time
+from .core import lognormal_aft_time, piecewise_time, weibull_time
 
 
 def event_clock(x, cfg, parameter_rng, event_rng):
@@ -9,6 +9,10 @@ def event_clock(x, cfg, parameter_rng, event_rng):
     strength = {"null": 0.0, "weak": 0.2, "moderate": 0.8}[cfg.signal]
     eta = strength * (x[:, support].tanh() @ beta)
     base, shape = x.new_empty(2).uniform_(0, 1, generator=parameter_rng)
+    if cfg.event == "lognormal_aft":
+        mu, sigma = (2 + 4 * base).log() - eta, 0.4 + shape
+        z = x.new_empty(len(x)).normal_(generator=event_rng)
+        return lognormal_aft_time(z, mu, sigma), (mu, sigma)
     e = x.new_empty(len(x)).exponential_(generator=event_rng)
     if cfg.event == "weibull":
         scale, shape = 2 + 4 * base, 0.65 + 1.6 * shape

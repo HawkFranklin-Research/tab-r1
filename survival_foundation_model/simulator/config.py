@@ -1,5 +1,9 @@
 from dataclasses import dataclass
 
+PREDICTOR_FAMILIES = ("blocks", "graph")
+EVENT_FAMILIES = ("weibull", "piecewise", "lognormal_aft")
+FOLLOWUP_FAMILIES = ("closure", "dropout")
+
 
 @dataclass(frozen=True)
 class StudyConfig:
@@ -17,9 +21,9 @@ class StudyConfig:
         if not 0 < self.query_count < self.patients:
             raise ValueError("context and query must both be nonempty")
         for key, allowed in {
-            "predictors": ("blocks", "graph"),
-            "event": ("weibull", "piecewise"),
-            "followup": ("closure", "dropout"),
+            "predictors": PREDICTOR_FAMILIES,
+            "event": EVENT_FAMILIES,
+            "followup": FOLLOWUP_FAMILIES,
             "signal": ("null", "weak", "moderate"),
         }.items():
             if getattr(self, key) not in allowed:

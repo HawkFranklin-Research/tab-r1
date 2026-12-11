@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import torch
 
-from .config import StudyConfig
+from .config import EVENT_FAMILIES, PREDICTOR_FAMILIES, StudyConfig
 from .core import observe
 from .episode import generate
 from .stream import episodes
@@ -21,16 +21,20 @@ class Episodes(unittest.TestCase):
         self.assertIsNone(a.truth)
 
     def test_followup_changes_only_observation(self):
-        cfg = StudyConfig(event="piecewise")
-        a = generate(cfg, seed=7, study_id=1, diagnostics=True)
-        b = generate(replace(cfg, followup="dropout"), seed=7, study_id=1, diagnostics=True)
-        torch.testing.assert_close(a.truth.event_time, b.truth.event_time)
-        torch.testing.assert_close(a.inputs.query_x, b.inputs.query_x)
-        torch.testing.assert_close(a.truth.query_indices, b.truth.query_indices)
-        self.assertTrue((b.truth.censor_time <= a.truth.censor_time).all())
-        y, delta = observe(b.truth.event_time, b.truth.censor_time)
-        torch.testing.assert_close(y[b.truth.query_indices], b.targets.time)
-        torch.testing.assert_close(delta[b.truth.query_indices], b.targets.event)
+        for prior in PREDICTOR_FAMILIES:
+            for family in EVENT_FAMILIES:
+                with self.subTest(prior=prior, family=family):
+                    cfg = StudyConfig(predictors=prior, event=family)
+                    a = generate(cfg, seed=7, study_id=1, diagnostics=True)
+                    b = generate(replace(cfg, followup="dropout"), seed=7, study_id=1,
+                                 diagnostics=True)
+                    torch.testing.assert_close(a.truth.event_time, b.truth.event_time)
+                    torch.testing.assert_close(a.inputs.query_x, b.inputs.query_x)
+                    torch.testing.assert_close(a.truth.query_indices, b.truth.query_indices)
+                    self.assertTrue((b.truth.censor_time <= a.truth.censor_time).all())
+                    y, delta = observe(b.truth.event_time, b.truth.censor_time)
+                    torch.testing.assert_close(y[b.truth.query_indices], b.targets.time)
+                    torch.testing.assert_close(delta[b.truth.query_indices], b.targets.event)
 
     def test_null_signal_and_no_query_labels_in_inputs(self):
         cfg = StudyConfig(predictors="graph", event="piecewise", signal="null")

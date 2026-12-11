@@ -7,7 +7,7 @@ import time
 
 import torch
 
-from .config import StudyConfig
+from .config import EVENT_FAMILIES, FOLLOWUP_FAMILIES, PREDICTOR_FAMILIES, StudyConfig
 from .episode import generate
 
 
@@ -22,10 +22,9 @@ def main():
             parser.error("CUDA unavailable")
         torch.cuda.synchronize()
     start = time.perf_counter()
-    observed = 0
-    for i, (prior, event, followup) in enumerate(itertools.product(
-        ("blocks", "graph"), ("weibull", "piecewise"), ("closure", "dropout")
-    )):
+    results = []
+    mechanisms = itertools.product(PREDICTOR_FAMILIES, EVENT_FAMILIES, FOLLOWUP_FAMILIES)
+    for i, (prior, event, followup) in enumerate(mechanisms):
         cfg = StudyConfig(patients=64, features=8, query_count=16,
                           predictors=prior, event=event, followup=followup)
         episode = generate(cfg, seed=args.seed, study_id=i, device=args.device, diagnostics=True)
@@ -35,11 +34,13 @@ def main():
             raise RuntimeError(f"invalid survival curve in study {i}")
         if not torch.equal(s[:, 0], torch.ones_like(s[:, 0])):
             raise RuntimeError(f"S(0) must equal one in study {i}")
-        observed += episode.inputs.context_event.sum().item() + episode.targets.event.sum().item()
+        events = episode.inputs.context_event.sum().item() + episode.targets.event.sum().item()
+        results.append({"predictors": prior, "event": event, "followup": followup,
+                        "events": events})
     if args.device == "cuda":
         torch.cuda.synchronize()
-    print(json.dumps({"device": args.device, "seed": args.seed, "studies": 8,
-                      "patients": 512, "events": observed,
+    print(json.dumps({"device": args.device, "seed": args.seed, "studies": len(results),
+                      "patients": 64 * len(results), "mechanisms": results,
                       "seconds": round(time.perf_counter() - start, 3)}))
 
 
