@@ -1,0 +1,398 @@
+\begin{thebibliography}{40}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Ambroise and McLachlan(2002)}]{ambroise2002selection}
+\bibinfo{author}{Ambroise, C.}, \bibinfo{author}{McLachlan, G.J.},
+  \bibinfo{year}{2002}.
+\newblock \bibinfo{title}{Selection bias in gene extraction on the basis of
+  microarray gene-expression data}.
+\newblock \bibinfo{journal}{Proceedings of the National Academy of Sciences}
+  \bibinfo{volume}{99}, \bibinfo{pages}{6562--6566}.
+\newblock \DOIprefix\doi{10.1073/pnas.102102699}.
+%Type = Article
+\bibitem[{Bernau et~al.(2014)Bernau, Riester, Boulesteix, Parmigiani,
+  Huttenhower, Waldron and Trippa}]{bernau2014crossstudy}
+\bibinfo{author}{Bernau, C.}, \bibinfo{author}{Riester, M.},
+  \bibinfo{author}{Boulesteix, A.L.}, \bibinfo{author}{Parmigiani, G.},
+  \bibinfo{author}{Huttenhower, C.}, \bibinfo{author}{Waldron, L.},
+  \bibinfo{author}{Trippa, L.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Cross-study validation for the assessment of
+  prediction algorithms}.
+\newblock \bibinfo{journal}{Bioinformatics} \bibinfo{volume}{30},
+  \bibinfo{pages}{i105--i112}.
+\newblock \DOIprefix\doi{10.1093/bioinformatics/btu279}.
+%Type = Article
+\bibitem[{Breiman(2001)}]{breiman2001random}
+\bibinfo{author}{Breiman, L.}, \bibinfo{year}{2001}.
+\newblock \bibinfo{title}{Random forests}.
+\newblock \bibinfo{journal}{Machine Learning} \bibinfo{volume}{45},
+  \bibinfo{pages}{5--32}.
+\newblock \DOIprefix\doi{10.1023/A:1010933404324}.
+%Type = Article
+\bibitem[{Brier(1950)}]{brier1950verification}
+\bibinfo{author}{Brier, G.W.}, \bibinfo{year}{1950}.
+\newblock \bibinfo{title}{Verification of forecasts expressed in terms of
+  probability}.
+\newblock \bibinfo{journal}{Monthly Weather Review} \bibinfo{volume}{78},
+  \bibinfo{pages}{1--3}.
+\newblock \DOIprefix\doi{10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}.
+%Type = Inproceedings
+\bibitem[{Chen and Guestrin(2016)}]{chen2016xgboost}
+\bibinfo{author}{Chen, T.}, \bibinfo{author}{Guestrin, C.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{{XGBoost}: A scalable tree boosting system}, in:
+  \bibinfo{booktitle}{Proceedings of the 22nd ACM SIGKDD International
+  Conference on Knowledge Discovery and Data Mining}, pp.
+  \bibinfo{pages}{785--794}.
+\newblock \DOIprefix\doi{10.1145/2939672.2939785}.
+%Type = Article
+\bibitem[{Collins et~al.(2024)Collins, Moons, Dhiman et~al.}]{tripodai2024}
+\bibinfo{author}{Collins, G.S.}, \bibinfo{author}{Moons, K.G.M.},
+  \bibinfo{author}{Dhiman, P.}, et~al., \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{TRIPOD+AI} statement: Updated guidance for reporting
+  clinical prediction models that use regression or machine learning methods}.
+\newblock \bibinfo{journal}{BMJ} \bibinfo{volume}{385},
+  \bibinfo{pages}{e078378}.
+\newblock \DOIprefix\doi{10.1136/bmj-2023-078378}.
+%Type = Article
+\bibitem[{Dem{\v{s}}ar(2006)}]{demsar2006statistical}
+\bibinfo{author}{Dem{\v{s}}ar, J.}, \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{Statistical comparisons of classifiers over multiple
+  data sets}.
+\newblock \bibinfo{journal}{Journal of Machine Learning Research}
+  \bibinfo{volume}{7}, \bibinfo{pages}{1--30}.
+%Type = Article
+\bibitem[{Erickson et~al.(2020)Erickson, Mueller, Shirkov, Zhang, Larroy, Li
+  and Smola}]{erickson2020autogluon}
+\bibinfo{author}{Erickson, N.}, \bibinfo{author}{Mueller, J.},
+  \bibinfo{author}{Shirkov, A.}, \bibinfo{author}{Zhang, H.},
+  \bibinfo{author}{Larroy, P.}, \bibinfo{author}{Li, M.},
+  \bibinfo{author}{Smola, A.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{AutoGluon-Tabular}: Robust and accurate {AutoML} for
+  structured data}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2003.06505}
+  \DOIprefix\doi{10.48550/arXiv.2003.06505}.
+%Type = Inproceedings
+\bibitem[{Erickson et~al.(2025)Erickson, Purucker, Tschalzev, Holzm{\"u}ller,
+  Desai, Salinas and Hutter}]{erickson2025tabarena}
+\bibinfo{author}{Erickson, N.}, \bibinfo{author}{Purucker, L.},
+  \bibinfo{author}{Tschalzev, A.}, \bibinfo{author}{Holzm{\"u}ller, D.},
+  \bibinfo{author}{Desai, P.M.}, \bibinfo{author}{Salinas, D.},
+  \bibinfo{author}{Hutter, F.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{TabArena}: A living benchmark for machine learning
+  on tabular data}, in: \bibinfo{booktitle}{Advances in Neural Information
+  Processing Systems}.
+\newblock \href{http://arxiv.org/abs/2506.16791}{\tt arXiv:2506.16791}.
+%Type = Article
+\bibitem[{Geirhos et~al.(2020)Geirhos, Jacobsen, Michaelis, Zemel, Brendel,
+  Bethge and Wichmann}]{geirhos2020shortcut}
+\bibinfo{author}{Geirhos, R.}, \bibinfo{author}{Jacobsen, J.H.},
+  \bibinfo{author}{Michaelis, C.}, \bibinfo{author}{Zemel, R.},
+  \bibinfo{author}{Brendel, W.}, \bibinfo{author}{Bethge, M.},
+  \bibinfo{author}{Wichmann, F.A.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Shortcut learning in deep neural networks}.
+\newblock \bibinfo{journal}{Nature Machine Intelligence} \bibinfo{volume}{2},
+  \bibinfo{pages}{665--673}.
+\newblock \DOIprefix\doi{10.1038/s42256-020-00257-z}.
+%Type = Misc
+\bibitem[{{Google Research}(2026)}]{tabfmsoftware2026}
+\bibinfo{author}{{Google Research}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{TabFM}: A foundation model for tabular data}.
+\newblock \URLprefix \url{https://github.com/google-research/tabfm}.
+  \bibinfo{note}{software repository, accessed 2026-09-02}.
+%Type = Inproceedings
+\bibitem[{Grinsztajn et~al.(2022)Grinsztajn, Oyallon and
+  Varoquaux}]{grinsztajn2022tree}
+\bibinfo{author}{Grinsztajn, L.}, \bibinfo{author}{Oyallon, E.},
+  \bibinfo{author}{Varoquaux, G.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Why do tree-based models still outperform deep
+  learning on typical tabular data?}, in: \bibinfo{booktitle}{Advances in
+  Neural Information Processing Systems}, pp. \bibinfo{pages}{507--520}.
+%Type = Article
+\bibitem[{Herrmann et~al.(2021)Herrmann, Probst, Hornung, Jurinovic and
+  Boulesteix}]{herrmann2021benchmark}
+\bibinfo{author}{Herrmann, M.}, \bibinfo{author}{Probst, P.},
+  \bibinfo{author}{Hornung, R.}, \bibinfo{author}{Jurinovic, V.},
+  \bibinfo{author}{Boulesteix, A.L.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Large-scale benchmark study of survival prediction
+  methods using multi-omics data}.
+\newblock \bibinfo{journal}{Briefings in Bioinformatics} \bibinfo{volume}{22},
+  \bibinfo{pages}{bbaa167}.
+\newblock \DOIprefix\doi{10.1093/bib/bbaa167}.
+%Type = Article
+\bibitem[{Hoadley et~al.(2018)Hoadley, Yau, Hinoue, Wolf, Lazar, Drill, Shen,
+  Taylor, Cherniack et~al.}]{hoadley2018cell}
+\bibinfo{author}{Hoadley, K.A.}, \bibinfo{author}{Yau, C.},
+  \bibinfo{author}{Hinoue, T.}, \bibinfo{author}{Wolf, D.M.},
+  \bibinfo{author}{Lazar, A.J.}, \bibinfo{author}{Drill, E.},
+  \bibinfo{author}{Shen, R.}, \bibinfo{author}{Taylor, A.M.},
+  \bibinfo{author}{Cherniack, A.D.}, et~al., \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Cell-of-origin patterns dominate the molecular
+  classification of 10,000 tumors from 33 types of cancer}.
+\newblock \bibinfo{journal}{Cell} \bibinfo{volume}{173},
+  \bibinfo{pages}{291--304}.
+\newblock \DOIprefix\doi{10.1016/j.cell.2018.03.022}.
+%Type = Article
+\bibitem[{Hollmann et~al.(2025)Hollmann, M{\"u}ller, Eggensperger and
+  Hutter}]{hollmann2025accurate}
+\bibinfo{author}{Hollmann, N.}, \bibinfo{author}{M{\"u}ller, S.},
+  \bibinfo{author}{Eggensperger, K.}, \bibinfo{author}{Hutter, F.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Accurate predictions on small data with a tabular
+  foundation model}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{637},
+  \bibinfo{pages}{319--326}.
+\newblock \DOIprefix\doi{10.1038/s41586-024-08328-6}.
+%Type = Article
+\bibitem[{de~Jong et~al.(2023)de~Jong, Hoogland, Moons, Riley, Nguyen and
+  Debray}]{dejong2023propensity}
+\bibinfo{author}{de~Jong, V.M.T.}, \bibinfo{author}{Hoogland, J.},
+  \bibinfo{author}{Moons, K.G.M.}, \bibinfo{author}{Riley, R.D.},
+  \bibinfo{author}{Nguyen, T.L.}, \bibinfo{author}{Debray, T.P.A.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Propensity-based standardization to enhance the
+  validation and interpretation of prediction model discrimination for a target
+  population}.
+\newblock \bibinfo{journal}{Statistics in Medicine} \bibinfo{volume}{42},
+  \bibinfo{pages}{3508--3528}.
+\newblock \DOIprefix\doi{10.1002/sim.9817}.
+%Type = Inproceedings
+\bibitem[{Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Qi and
+  Liu}]{ke2017lightgbm}
+\bibinfo{author}{Ke, G.}, \bibinfo{author}{Meng, Q.}, \bibinfo{author}{Finley,
+  T.}, \bibinfo{author}{Wang, T.}, \bibinfo{author}{Chen, W.},
+  \bibinfo{author}{Ma, W.}, \bibinfo{author}{Qi, Y.}, \bibinfo{author}{Liu,
+  T.Y.}, \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{{LightGBM}: A highly efficient gradient boosting
+  decision tree}, in: \bibinfo{booktitle}{Advances in Neural Information
+  Processing Systems}.
+%Type = Misc
+\bibitem[{Kong and Das(2026)}]{google2026tabfm}
+\bibinfo{author}{Kong, W.}, \bibinfo{author}{Das, A.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Introducing {TabFM}: A zero-shot foundation model for
+  tabular data}.
+\newblock \bibinfo{howpublished}{Google Research Blog}.
+\newblock \URLprefix
+  \url{https://research.google/blog/introducing-tabfm-a-zero-shot-foundation-model-for-tabular-data/}.
+  \bibinfo{note}{accessed 2026-09-02}.
+%Type = Article
+\bibitem[{Li et~al.(2024)Li, Herold, Mansmann and Hornung}]{li2024combining}
+\bibinfo{author}{Li, Y.}, \bibinfo{author}{Herold, T.},
+  \bibinfo{author}{Mansmann, U.}, \bibinfo{author}{Hornung, R.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Does combining numerous data types in multi-omics
+  data improve or hinder performance in survival prediction? {Insights} from a
+  large-scale benchmark study}.
+\newblock \bibinfo{journal}{BMC Medical Informatics and Decision Making}
+  \bibinfo{volume}{24}, \bibinfo{pages}{244}.
+\newblock \DOIprefix\doi{10.1186/s12911-024-02642-9}.
+%Type = Article
+\bibitem[{Li et~al.(2023)}]{li2023pancancer}
+\bibinfo{author}{Li, Y.}, et~al., \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Pan-cancer proteogenomics connects oncogenic drivers
+  to functional states}.
+\newblock \bibinfo{journal}{Cell} \bibinfo{volume}{186},
+  \bibinfo{pages}{3921--3944.e25}.
+\newblock \DOIprefix\doi{10.1016/j.cell.2023.07.014}.
+%Type = Article
+\bibitem[{Liu et~al.(2018)Liu, Lichtenberg, Hoadley et~al.}]{liu2018clinical}
+\bibinfo{author}{Liu, J.}, \bibinfo{author}{Lichtenberg, T.},
+  \bibinfo{author}{Hoadley, K.A.}, et~al., \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{An integrated {TCGA} pan-cancer clinical data
+  resource to drive high-quality survival outcome analytics}.
+\newblock \bibinfo{journal}{Cell} \bibinfo{volume}{173},
+  \bibinfo{pages}{400--416.e11}.
+\newblock \DOIprefix\doi{10.1016/j.cell.2018.02.052}.
+%Type = Article
+\bibitem[{Moons et~al.(2025)}]{probastai2024}
+\bibinfo{author}{Moons, K.G.M.}, et~al., \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{PROBAST+AI}: An updated quality, risk of bias, and
+  applicability assessment tool for prediction models using regression or
+  artificial intelligence methods}.
+\newblock \bibinfo{journal}{BMJ} \bibinfo{volume}{388},
+  \bibinfo{pages}{e082505}.
+\newblock \DOIprefix\doi{10.1136/bmj-2024-082505}.
+%Type = Misc
+\bibitem[{{Prior Labs Team}(2025)}]{priorlabs2025tabpfn25}
+\bibinfo{author}{{Prior Labs Team}}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{TabPFN-2.5}: Advancing the state of the art in
+  tabular foundation models}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2511.08667}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2511.08667}.
+%Type = Misc
+\bibitem[{{Prior Labs Team}(2026)}]{priorlabs2026tabpfn3}
+\bibinfo{author}{{Prior Labs Team}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{TabPFN-3}: Technical report}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2605.13986}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2605.13986}.
+%Type = Inproceedings
+\bibitem[{Prokhorenkova et~al.(2018)Prokhorenkova, Gusev, Vorobev, Dorogush and
+  Gulin}]{prokhorenkova2018catboost}
+\bibinfo{author}{Prokhorenkova, L.}, \bibinfo{author}{Gusev, G.},
+  \bibinfo{author}{Vorobev, A.}, \bibinfo{author}{Dorogush, A.V.},
+  \bibinfo{author}{Gulin, A.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{{CatBoost}: Unbiased boosting with categorical
+  features}, in: \bibinfo{booktitle}{Advances in Neural Information Processing
+  Systems}.
+%Type = Inproceedings
+\bibitem[{Qu et~al.(2025)Qu, Holzm{\"u}ller, Varoquaux and
+  Le~Morvan}]{qu2025tabicl}
+\bibinfo{author}{Qu, J.}, \bibinfo{author}{Holzm{\"u}ller, D.},
+  \bibinfo{author}{Varoquaux, G.}, \bibinfo{author}{Le~Morvan, M.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{TabICL}: A tabular foundation model for in-context
+  learning on large data}, in: \bibinfo{booktitle}{Proceedings of the 42nd
+  International Conference on Machine Learning}, pp.
+  \bibinfo{pages}{50817--50847}.
+%Type = Article
+\bibitem[{Riley et~al.(2016)Riley, Ensor, Snell, Debray, Altman, Moons and
+  Collins}]{riley2016external}
+\bibinfo{author}{Riley, R.D.}, \bibinfo{author}{Ensor, J.},
+  \bibinfo{author}{Snell, K.I.E.}, \bibinfo{author}{Debray, T.P.A.},
+  \bibinfo{author}{Altman, D.G.}, \bibinfo{author}{Moons, K.G.M.},
+  \bibinfo{author}{Collins, G.S.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{External validation of clinical prediction models
+  using big datasets from e-health records or {IPD} meta-analysis:
+  Opportunities and challenges}.
+\newblock \bibinfo{journal}{BMJ} \bibinfo{volume}{353}, \bibinfo{pages}{i3140}.
+\newblock \DOIprefix\doi{10.1136/bmj.i3140}.
+%Type = Misc
+\bibitem[{Rockenschaub et~al.(2024)Rockenschaub, Xian, Zamanian, Piperno,
+  Ciora, Pachl and Ahmidi}]{rockenschaub2024robust}
+\bibinfo{author}{Rockenschaub, P.}, \bibinfo{author}{Xian, Z.},
+  \bibinfo{author}{Zamanian, A.}, \bibinfo{author}{Piperno, M.},
+  \bibinfo{author}{Ciora, O.A.}, \bibinfo{author}{Pachl, E.},
+  \bibinfo{author}{Ahmidi, N.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Robust prediction under missingness shifts}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2406.16484}.
+\newblock \DOIprefix\doi{10.48550/arXiv.2406.16484}.
+%Type = Article
+\bibitem[{Saito and Rehmsmeier(2015)}]{saito2015precision}
+\bibinfo{author}{Saito, T.}, \bibinfo{author}{Rehmsmeier, M.},
+  \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{The precision-recall plot is more informative than
+  the {ROC} plot when evaluating binary classifiers on imbalanced datasets}.
+\newblock \bibinfo{journal}{PLOS ONE} \bibinfo{volume}{10},
+  \bibinfo{pages}{e0118432}.
+\newblock \DOIprefix\doi{10.1371/journal.pone.0118432}.
+%Type = Article
+\bibitem[{Shaktah et~al.(2026)Shaktah, Gustav, Lenz, Liang, Hilgers, Carrero
+  and Kather}]{shaktah2026established}
+\bibinfo{author}{Shaktah, L.A.}, \bibinfo{author}{Gustav, M.},
+  \bibinfo{author}{Lenz, T.}, \bibinfo{author}{Liang, J.},
+  \bibinfo{author}{Hilgers, L.}, \bibinfo{author}{Carrero, Z.I.},
+  \bibinfo{author}{Kather, J.N.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Established machine learning matches tabular
+  foundation models in clinical predictions}.
+\newblock \bibinfo{journal}{BMC Medical Informatics and Decision Making}
+  \bibinfo{volume}{26}, \bibinfo{pages}{364}.
+\newblock \DOIprefix\doi{10.1186/s12911-026-03654-3}.
+%Type = Article
+\bibitem[{Sisk et~al.(2021)Sisk, Lin, Sperrin, Barrett, Tom, Diaz-Ordaz, Peek
+  and Martin}]{sisk2021informative}
+\bibinfo{author}{Sisk, R.}, \bibinfo{author}{Lin, L.},
+  \bibinfo{author}{Sperrin, M.}, \bibinfo{author}{Barrett, J.K.},
+  \bibinfo{author}{Tom, B.}, \bibinfo{author}{Diaz-Ordaz, K.},
+  \bibinfo{author}{Peek, N.}, \bibinfo{author}{Martin, G.P.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Informative presence and observation in routine
+  health data: A review of methodology for clinical risk prediction}.
+\newblock \bibinfo{journal}{Journal of the American Medical Informatics
+  Association} \bibinfo{volume}{28}, \bibinfo{pages}{155--166}.
+\newblock \DOIprefix\doi{10.1093/jamia/ocaa242}.
+%Type = Article
+\bibitem[{Soneson et~al.(2014)Soneson, Gerster and
+  Delorenzi}]{soneson2014batch}
+\bibinfo{author}{Soneson, C.}, \bibinfo{author}{Gerster, S.},
+  \bibinfo{author}{Delorenzi, M.}, \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Batch effect confounding leads to strong bias in
+  performance estimates obtained by cross-validation}.
+\newblock \bibinfo{journal}{PLOS ONE} \bibinfo{volume}{9},
+  \bibinfo{pages}{e100335}.
+\newblock \DOIprefix\doi{10.1371/journal.pone.0100335}.
+%Type = Article
+\bibitem[{{The Cancer Genome Atlas Network}(2012)}]{tcga2012brca}
+\bibinfo{author}{{The Cancer Genome Atlas Network}}, \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Comprehensive molecular portraits of human breast
+  tumours}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{490},
+  \bibinfo{pages}{61--70}.
+\newblock \DOIprefix\doi{10.1038/nature11412}.
+%Type = Article
+\bibitem[{{The Cancer Genome Atlas Network}(2015)}]{tcga2015hnsc}
+\bibinfo{author}{{The Cancer Genome Atlas Network}}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Comprehensive genomic characterization of head and
+  neck squamous cell carcinomas}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{517},
+  \bibinfo{pages}{576--582}.
+\newblock \DOIprefix\doi{10.1038/nature14129}.
+%Type = Article
+\bibitem[{{The Cancer Genome Atlas Research Network}(2012)}]{tcga2012lusc}
+\bibinfo{author}{{The Cancer Genome Atlas Research Network}},
+  \bibinfo{year}{2012}.
+\newblock \bibinfo{title}{Comprehensive genomic characterization of squamous
+  cell lung cancers}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{489},
+  \bibinfo{pages}{519--525}.
+\newblock \DOIprefix\doi{10.1038/nature11404}.
+%Type = Article
+\bibitem[{{The Cancer Genome Atlas Research Network}(2014)}]{tcga2014luad}
+\bibinfo{author}{{The Cancer Genome Atlas Research Network}},
+  \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{Comprehensive molecular profiling of lung
+  adenocarcinoma}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{511},
+  \bibinfo{pages}{543--550}.
+\newblock \DOIprefix\doi{10.1038/nature13385}.
+%Type = Article
+\bibitem[{{The Cancer Genome Atlas Research Network}(2017)}]{tcga2017esca}
+\bibinfo{author}{{The Cancer Genome Atlas Research Network}},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{Integrated genomic characterization of oesophageal
+  carcinoma}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{541},
+  \bibinfo{pages}{169--175}.
+\newblock \DOIprefix\doi{10.1038/nature20805}.
+%Type = Article
+\bibitem[{Van~Calster et~al.(2019)Van~Calster, McLernon, van Smeden, Wynants
+  and Steyerberg}]{van2019calibration}
+\bibinfo{author}{Van~Calster, B.}, \bibinfo{author}{McLernon, D.J.},
+  \bibinfo{author}{van Smeden, M.}, \bibinfo{author}{Wynants, L.},
+  \bibinfo{author}{Steyerberg, E.W.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Calibration: The achilles heel of predictive
+  analytics}.
+\newblock \bibinfo{journal}{BMC Medicine} \bibinfo{volume}{17},
+  \bibinfo{pages}{230}.
+\newblock \DOIprefix\doi{10.1186/s12916-019-1466-7}.
+%Type = Inproceedings
+\bibitem[{Wang et~al.(2019)Wang, Dai, P{\'o}czos and
+  Carbonell}]{wang2019characterizing}
+\bibinfo{author}{Wang, Z.}, \bibinfo{author}{Dai, Z.},
+  \bibinfo{author}{P{\'o}czos, B.}, \bibinfo{author}{Carbonell, J.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Characterizing and avoiding negative transfer}, in:
+  \bibinfo{booktitle}{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}.
+\newblock \DOIprefix\doi{10.1109/CVPR.2019.01155}.
+%Type = Article
+\bibitem[{Wissel et~al.(2023)Wissel, Rowson and Boeva}]{wissel2023systematic}
+\bibinfo{author}{Wissel, D.}, \bibinfo{author}{Rowson, D.},
+  \bibinfo{author}{Boeva, V.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Systematic comparison of multi-omics survival models
+  reveals a widespread lack of noise resistance}.
+\newblock \bibinfo{journal}{Cell Reports Methods} \bibinfo{volume}{3},
+  \bibinfo{pages}{100461}.
+\newblock \DOIprefix\doi{10.1016/j.crmeth.2023.100461}.
+
+\end{thebibliography}

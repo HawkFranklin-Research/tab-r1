@@ -1,0 +1,5 @@
+TabPFN's benchmark advantage reproduces on its own datasets under a simpler protocol
+Four TabPFN versions and TabFM were tested on 3,238 patients across 400 test sets
+Within single cancers, no two nonlinear models differed significantly
+Pooling raised ROC AUC, but tree ensembles and cancer-type controls matched it
+Within a cancer, pooled training gave no consistent benefit to any model
