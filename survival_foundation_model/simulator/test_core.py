@@ -36,6 +36,14 @@ class ClockTests(unittest.TestCase):
         self.assertEqual(delta.tolist(), [True, True, False])
         self.assertEqual(observe(event, t(1))[1].tolist(), [True, False, False])
 
+    def test_survival_curves_cross_not_just_hazards(self):
+        h = piecewise_hazard_integral(t([1, 7 / 3, 4]), t([1]),
+                                     t([[2, 0.25], [1, 1]])[:, None, :])
+        s = (-h).exp()
+        self.assertLess(s[0, 0], s[1, 0])
+        torch.testing.assert_close(s[0, 1], s[1, 1])
+        self.assertGreater(s[0, 2], s[1, 2])
+
     def test_empirical_survival_known_exponential(self):
         g = torch.Generator().manual_seed(184)
         e = torch.empty(8192, dtype=torch.float64).exponential_(generator=g)
