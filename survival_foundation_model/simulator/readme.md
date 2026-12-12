@@ -40,3 +40,19 @@ python -m survival_foundation_model.simulator.upload_xet --output "$OUT" --execu
 Run the same generation command again to resume. Completed shards are published by atomic rename only after a sync; unfinished `.partial` files are ignored and overwritten. Resume validates completed study IDs and refuses changes to the generation recipe. The writer checks free space first with measured compression, a 15% margin and a 3 GiB reserve. Workers write one shard at a time; the entire corpus is never resident in RAM.
 
 Upload is separate, defaults to dry run, and requires a complete dataset. To execute, use a locally configured Hugging Face write credential (`HF_TOKEN` or the Hugging Face CLI credential store), with `hf_xet` enabled. The uploader verifies the destination is private and uses the Hub client, not Git LFS. Repeat the upload command after an interrupted transfer to reuse the Hub client's local progress cache. It does not delete any local shards.
+
+## Bounded staging to Xet
+
+Use the staged runner instead of full local materialization if disk space is limited. The previous HDD run stopped after 3.54 million logged studies following a device I/O failure; no shards were uploaded. This workflow starts fresh from study zero when the private Hub repository is empty. It does not read that HDD.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+OUT=/home/prime/Documents/g3/tab-r1-data/xet-stage
+python -m survival_foundation_model.simulator.staged_xet --output "$OUT"
+# Only after approval and credential/quota checks; pilot the first production-sized batch:
+python -m survival_foundation_model.simulator.staged_xet --output "$OUT" --max-batches 1 --execute
+# To continue the same remote dataset, omit --max-batches:
+python -m survival_foundation_model.simulator.staged_xet --output "$OUT" --execute
+```
+
+Keep the study count, seed, shard size and generator environment identical on restart. A different-sized test corpus must not use this production destination. The runner appends deterministic shards and an inventory in the same commit, verifies Xet storage and each new shard's SHA-256 before deleting its staged copy, and marks completion in a separate commit after verification. It never deletes a Hub shard. Interrupted uploads leave local files available; a commit that succeeded before a lost response is discovered remotely on restart. Use one writer for this repository. The expected corpus size is about 19 GB; verify unused private storage before executing. The dry run makes no network calls.
