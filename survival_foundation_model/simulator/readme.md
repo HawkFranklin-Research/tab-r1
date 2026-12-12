@@ -56,3 +56,8 @@ python -m survival_foundation_model.simulator.staged_xet --output "$OUT" --execu
 ```
 
 Keep the study count, seed, shard size and generator environment identical on restart. A different-sized test corpus must not use this production destination. The runner appends deterministic shards and an inventory in the same commit, verifies Xet storage and each new shard's SHA-256 before deleting its staged copy, and marks completion in a separate commit after verification. It never deletes a Hub shard. Interrupted uploads leave local files available; a commit that succeeded before a lost response is discovered remotely on restart. Use one writer for this repository. The expected corpus size is about 19 GB; verify unused private storage before executing. The dry run makes no network calls.
+
+For the hybrid production recipe, add `--workers 12 --batch-shards 13 --cuda-every 13`
+to both the first batch and resume commands. CPU workers are single-threaded. A separate
+CUDA worker handles shard indices divisible by 13. The assignment and GPU model are
+part of the manifest because changing devices changes the seeded random stream.

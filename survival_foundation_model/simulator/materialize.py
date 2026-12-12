@@ -58,7 +58,7 @@ def _fixed(values, width):
     return pa.FixedSizeListArray.from_arrays(pa.array(values.reshape(-1)), width)
 
 
-def write_shard(path, start, stop, seed):
+def write_shard(path, start, stop, seed, *, device="cpu"):
     n = stop - start
     x = np.empty((n, PATIENTS, FEATURES), dtype=np.float32)
     times = np.empty((n, PATIENTS), dtype=np.float32)
@@ -67,12 +67,12 @@ def write_shard(path, start, stop, seed):
     for i, study_id in enumerate(range(start, stop)):
         prior, event, followup = MIXTURE[study_id % len(MIXTURE)]
         cfg = StudyConfig(PATIENTS, FEATURES, QUERIES, prior, event, followup)
-        ep = generate(cfg, seed=seed, study_id=study_id, namespace="materialize-v1")
+        ep = generate(cfg, seed=seed, study_id=study_id, namespace="materialize-v1", device=device)
         ctx = PATIENTS - QUERIES
-        x[i, :ctx], x[i, ctx:] = ep.inputs.context_x.numpy(), ep.inputs.query_x.numpy()
-        times[i, :ctx], times[i, ctx:] = ep.inputs.context_time.numpy(), ep.targets.time.numpy()
-        events[i, :ctx], events[i, ctx:] = ep.inputs.context_event.numpy(), ep.targets.event.numpy()
-        cats[i] = ep.inputs.categorical.numpy()
+        x[i, :ctx], x[i, ctx:] = ep.inputs.context_x.cpu().numpy(), ep.inputs.query_x.cpu().numpy()
+        times[i, :ctx], times[i, ctx:] = ep.inputs.context_time.cpu().numpy(), ep.targets.time.cpu().numpy()
+        events[i, :ctx], events[i, ctx:] = ep.inputs.context_event.cpu().numpy(), ep.targets.event.cpu().numpy()
+        cats[i] = ep.inputs.categorical.cpu().numpy()
     table = pa.table({
         "study_id": pa.array(np.arange(start, stop, dtype=np.int64)),
         "x_row_major": _fixed(x, PATIENTS * FEATURES),

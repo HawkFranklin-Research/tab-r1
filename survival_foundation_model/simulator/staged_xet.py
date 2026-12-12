@@ -14,6 +14,7 @@ import tempfile
 from huggingface_hub import CommitOperationAdd, HfApi, constants, hf_hub_download
 import numpy as np
 import pyarrow.parquet as pq
+import torch
 
 from .materialize import RESERVE, _init_worker, expected, metadata, write_shard
 from .upload_xet import REPO
@@ -72,15 +73,21 @@ def encode(value):
     return (json.dumps(value, sort_keys=True, indent=2) + "\n").encode()
 
 
-def stage(path, start, stop, seed):
+def stage(path, start, stop, seed, device="cpu"):
     if not path.exists():
-        write_shard(path, start, stop, seed)
+        write_shard(path, start, stop, seed, device=device)
     ids = pq.read_table(path, columns=["study_id"])["study_id"].to_numpy()
     if not np.array_equal(ids, np.arange(start, stop)):
         raise ValueError(f"unexpected study IDs in {path}")
 
 
-def ship(output, spec, hub, pool, batch_shards, max_batches=None):
+def shard_device(start, spec):
+    if spec.get("cuda_every") and start // spec["shard_size"] % spec["cuda_every"] == 0:
+        return "cuda"
+    return "cpu"
+
+
+def ship(output, spec, hub, pool, batch_shards, max_batches=None, gpu_pool=None):
     jobs = {p.relative_to(output).as_posix(): (p, start, stop)
             for p, start, stop in expected(output, spec)}
     head, files, journal = hub.snapshot()
@@ -110,7 +117,11 @@ def ship(output, spec, hub, pool, batch_shards, max_batches=None):
         space = 4096 * sum(jobs[name][2] - jobs[name][1] for name in names)
         if shutil.disk_usage(output).free < RESERVE + 2 * space:
             raise OSError("insufficient staging space; free space and retry")
-        futures = [pool.submit(stage, *jobs[name], spec["seed"]) for name in names]
+        futures = []
+        for name in names:
+            device = shard_device(jobs[name][1], spec)
+            executor = gpu_pool if device == "cuda" else pool
+            futures.append(executor.submit(stage, *jobs[name], spec["seed"], device))
         for future in futures:
             future.result()
         paths = {name: jobs[name][0] for name in names}
@@ -135,17 +146,19 @@ def main():
     parser.add_argument("--shard-size", type=int, default=10_000)
     parser.add_argument("--batch-shards", type=int, default=10)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--cuda-every", type=int, help="assign every Nth shard to one CUDA worker")
     parser.add_argument("--max-batches", type=int)
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
     if (not 1 <= args.studies <= 10_000_000 or not 1 <= args.shard_size <= 25_000
             or not 1 <= args.batch_shards <= 16 or not 1 <= args.workers <= 12
-            or (args.max_batches is not None and args.max_batches < 1)):
+            or (args.max_batches is not None and args.max_batches < 1)
+            or (args.cuda_every is not None and args.cuda_every < 2)):
         parser.error("invalid study, shard, batch or worker count")
     if not args.execute:
         print(encode({"repo": REPO, "studies": args.studies, "workers": args.workers,
                       "shard_size": args.shard_size, "batch_shards": args.batch_shards,
-                      "execute": False}).decode(), end="")
+                      "cuda_every": args.cuda_every, "execute": False}).decode(), end="")
         return
     if constants.HF_HUB_DISABLE_XET or find_spec("hf_xet") is None:
         parser.error("Xet must be enabled and hf_xet installed")
@@ -154,6 +167,11 @@ def main():
         parser.error("staging must be outside the Git checkout")
     (output / "data").mkdir(parents=True, exist_ok=True)
     spec = metadata(args.studies, args.seed, args.shard_size)
+    if args.cuda_every:
+        if not torch.cuda.is_available():
+            parser.error("CUDA requested but unavailable")
+        spec.update(device="hybrid", cuda_every=args.cuda_every, cuda_version=torch.version.cuda,
+                    gpu=torch.cuda.get_device_name())
     with (output / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         local_state = output / "staging-spec.json"
@@ -170,8 +188,11 @@ def main():
             _publish(tmp, local_state)
         with ProcessPoolExecutor(max_workers=args.workers,
                                  mp_context=multiprocessing.get_context("spawn"),
-                                 initializer=_init_worker) as pool:
-            done, total = ship(output, spec, Hub(), pool, args.batch_shards, args.max_batches)
+                                 initializer=_init_worker) as pool, ProcessPoolExecutor(
+                                     max_workers=1, mp_context=multiprocessing.get_context("spawn"),
+                                     initializer=_init_worker) as gpu_pool:
+            done, total = ship(output, spec, Hub(), pool, args.batch_shards, args.max_batches,
+                               gpu_pool if args.cuda_every else None)
     print(f"Verified {done}/{total} shards.")
 
 
